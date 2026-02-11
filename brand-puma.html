@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUMA — MegaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html#brands">Бренди</a>
+        <a href="index.html#categories">Категорії</a>
+        <a href="index.html#sale">Акції</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items"><p class="cart-empty" id="cart-empty">Кошик порожній</p></div>
+      <div class="cart-total" id="cart-total" style="display: none;"><strong>Разом:</strong> <span class="cart-total-sum" id="cart-total-sum">0 грн</span></div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label><span>Ім'я *</span><input type="text" name="name" required placeholder="Ваше ім'я"></label>
+        <label><span>Телефон *</span><input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX"></label>
+        <label><span>Email *</span><input type="email" name="email" required placeholder="email@example.com"></label>
+        <label><span>Адреса доставки *</span><input type="text" name="address" required placeholder="Місто, вулиця, будинок"></label>
+        <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Примітки"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="min-height: 60vh;">
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <h1>PUMA Store</h1>
+        <p>Яскраве спортивне взуття та одяг PUMA для тренувань і міста.</p>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <h2 class="section-title">Топ товари PUMA</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=1200" alt="Кросівки"></div>
+          <h3>PUMA RS-X</h3>
+          <p class="product-price"><strong>3 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200" alt="Футболка"></div>
+          <h3>Худі PUMA Essentials</h3>
+          <p class="product-price"><strong>1 699 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1576562298001-9086baa47446?w=1200" alt="Шорти"></div>
+          <h3>Шорти PUMA Training</h3>
+          <p class="product-price"><strong>1 099 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=1200" alt="Кепка"></div>
+          <h3>Кепка PUMA Classic</h3>
+          <p class="product-price"><strong>699 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">-15%</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=1200" alt="Suede"></div>
+          <h3>PUMA Suede Classic</h3>
+          <p class="product-price"><s>2 999 грн</s> <strong>2 549 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200" alt="Футболка"></div>
+          <h3>Футболка PUMA Logo</h3>
+          <p class="product-price"><strong>799 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1576562298001-9086baa47446?w=1200" alt="Шорти"></div>
+          <h3>Шорти PUMA Training</h3>
+          <p class="product-price"><strong>1 099 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=1200" alt="Куртка"></div>
+          <h3>Куртка PUMA Hoodie</h3>
+          <p class="product-price"><strong>2 199 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=1200" alt="Рюкзак"></div>
+          <h3>Рюкзак PUMA Sport</h3>
+          <p class="product-price"><strong>1 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1200" alt="Носки"></div>
+          <h3>Носки PUMA (3 пари)</h3>
+          <p class="product-price"><strong>399 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1200" alt="Velocity"></div>
+          <h3>PUMA Velocity Nitro 2</h3>
+          <p class="product-price"><strong>4 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MegaShop</strong>
+        <p>Спортивний стиль PUMA для кожного дня.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MegaShop — PUMA.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

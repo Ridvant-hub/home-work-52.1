@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samsung — MegaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html#brands">Бренди</a>
+        <a href="index.html#categories">Категорії</a>
+        <a href="index.html#sale">Акції</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items"><p class="cart-empty" id="cart-empty">Кошик порожній</p></div>
+      <div class="cart-total" id="cart-total" style="display: none;"><strong>Разом:</strong> <span class="cart-total-sum" id="cart-total-sum">0 грн</span></div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label><span>Ім'я *</span><input type="text" name="name" required placeholder="Ваше ім'я"></label>
+        <label><span>Телефон *</span><input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX"></label>
+        <label><span>Email *</span><input type="email" name="email" required placeholder="email@example.com"></label>
+        <label><span>Адреса доставки *</span><input type="text" name="address" required placeholder="Місто, вулиця, будинок"></label>
+        <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Примітки"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="min-height: 60vh;">
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <h1>Samsung Store</h1>
+        <p>Смартфони, телевізори, годинники та побутова техніка Samsung.</p>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <h2 class="section-title">Топ товари Samsung</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200" alt="Galaxy S24"></div>
+          <h3>Samsung Galaxy S24 Ultra</h3>
+          <p class="product-price"><strong>44 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200" alt="Galaxy Watch"></div>
+          <h3>Galaxy Watch 6 Classic</h3>
+          <p class="product-price"><strong>11 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1200" alt="QLED TV"></div>
+          <h3>Samsung QLED 55&quot; 4K</h3>
+          <p class="product-price"><strong>27 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b1bc8?w=1200" alt="Холодильник"></div>
+          <h3>Холодильник Samsung No Frost</h3>
+          <p class="product-price"><strong>21 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">Новинка</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1632661674596-bc2edf3e615a?w=1200" alt="Z Flip"></div>
+          <h3>Galaxy Z Flip 6</h3>
+          <p class="product-price"><strong>52 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?w=1200" alt="Galaxy A55"></div>
+          <h3>Samsung Galaxy A55</h3>
+          <p class="product-price"><strong>14 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1200" alt="Neo QLED"></div>
+          <h3>Samsung Neo QLED 65&quot;</h3>
+          <p class="product-price"><strong>45 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1626806787461-7aee9c17b3c1?w=1200" alt="Пральна машина"></div>
+          <h3>Пральна машина Samsung AI</h3>
+          <p class="product-price"><strong>24 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1598338168274-4b2c36f6c5b5?w=1200" alt="Buds Pro"></div>
+          <h3>Galaxy Buds2 Pro</h3>
+          <p class="product-price"><strong>5 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1524594156151-2c17f3bc7a2a?w=1200" alt="Watch 7"></div>
+          <h3>Galaxy Watch 7 40mm</h3>
+          <p class="product-price"><strong>9 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1544244015-0bf4b3c945ce?w=1200" alt="Galaxy Tab"></div>
+          <h3>Samsung Galaxy Tab S9</h3>
+          <p class="product-price"><strong>28 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MegaShop</strong>
+        <p>Офіційні товари Samsung із сервісною підтримкою.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MegaShop — Samsung.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

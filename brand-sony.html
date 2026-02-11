@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sony — MegaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html#brands">Бренди</a>
+        <a href="index.html#categories">Категорії</a>
+        <a href="index.html#sale">Акції</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items"><p class="cart-empty" id="cart-empty">Кошик порожній</p></div>
+      <div class="cart-total" id="cart-total" style="display: none;"><strong>Разом:</strong> <span class="cart-total-sum" id="cart-total-sum">0 грн</span></div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label><span>Ім'я *</span><input type="text" name="name" required placeholder="Ваше ім'я"></label>
+        <label><span>Телефон *</span><input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX"></label>
+        <label><span>Email *</span><input type="email" name="email" required placeholder="email@example.com"></label>
+        <label><span>Адреса доставки *</span><input type="text" name="address" required placeholder="Місто, вулиця, будинок"></label>
+        <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Примітки"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="min-height: 60vh;">
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <h1>Sony Store</h1>
+        <p>Преміальна аудіо- та відеотехніка Sony: навушники, колонки, PlayStation.</p>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <h2 class="section-title">Топ товари Sony</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200" alt="Навушники"></div>
+          <h3>Sony WH-1000XM5</h3>
+          <p class="product-price"><strong>12 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=1200" alt="PlayStation"></div>
+          <h3>PlayStation 5 Slim</h3>
+          <p class="product-price"><strong>25 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1200" alt="Bravia"></div>
+          <h3>Телевізор Sony Bravia 55&quot;</h3>
+          <p class="product-price"><strong>32 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1516035069371-8a929b4651d6?w=1200" alt="Камера"></div>
+          <h3>Камера Sony Alpha A7 III</h3>
+          <p class="product-price"><strong>56 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">-20%</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1484704858700-044a28e63fa7?w=1200" alt="Навушники"></div>
+          <h3>Sony WH-CH720N</h3>
+          <p class="product-price"><s>4 999 грн</s> <strong>3 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1545454670-5fec4e0e8c2e?w=1200" alt="Колонка"></div>
+          <h3>Колонка Sony SRS-XB43</h3>
+          <p class="product-price"><strong>8 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1200" alt="DualSense"></div>
+          <h3>DualSense Edge</h3>
+          <p class="product-price"><strong>4 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1200" alt="Bravia XR"></div>
+          <h3>Sony Bravia XR 65&quot;</h3>
+          <p class="product-price"><strong>89 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1590658267515-19fd6c222746?w=1200" alt="LinkBuds"></div>
+          <h3>Sony LinkBuds S</h3>
+          <p class="product-price"><strong>5 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=1200" alt="Об'єктив"></div>
+          <h3>Об'єктив Sony 24-70mm f/2.8</h3>
+          <p class="product-price"><strong>62 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=1200" alt="Xperia"></div>
+          <h3>Sony Xperia 1 V</h3>
+          <p class="product-price"><strong>44 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MegaShop</strong>
+        <p>Оригінальна техніка Sony з повною гарантією.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MegaShop — Sony.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

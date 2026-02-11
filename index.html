@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaShop — Інтернет-магазин брендового одягу та електроніки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <!-- Верхня панель -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="tel:+380443647676" class="top-phone">044 364 76 76</a>
+      <div class="top-lang">
+        <a href="#" class="active">Укр</a>
+        <span>|</span>
+        <a href="#">Рус</a>
+      </div>
+      <div class="top-auth">
+        <a href="#">Увійти</a>
+        <span>Створіть акаунт або увійдіть, щоб бачити замовлення</span>
+      </div>
+      <a href="#" class="top-fav" aria-label="Обране">♡ Обране</a>
+      <a href="#" class="top-cart js-open-cart" aria-label="Кошик">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count">0</span> Кошик
+      </a>
+      <a href="#" class="top-app">Відкрити в додатку</a>
+    </div>
+  </div>
+
+  <!-- Головний хедер -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav-main">
+        <div class="nav-dropdown">
+          <a href="#men" class="nav-trigger">Чоловікам</a>
+          <div class="nav-panel">
+            <div class="nav-panel-col">
+              <strong>Одяг</strong>
+              <a href="#">Джинси</a>
+              <a href="#">Брюки</a>
+              <a href="#">Свитери</a>
+              <a href="#">Худі</a>
+              <a href="#">Футболки</a>
+              <a href="#">Рубашки</a>
+            </div>
+            <div class="nav-panel-col">
+              <strong>Взуття</strong>
+              <a href="#">Кросівки та кеди</a>
+              <a href="#">Черевики</a>
+              <a href="#">Туфлі</a>
+            </div>
+            <div class="nav-panel-col">
+              <strong>Верхній одяг</strong>
+              <a href="#">Куртки</a>
+              <a href="#">Пуховики</a>
+              <a href="#">Вітровки</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#women" class="nav-trigger">Жінкам</a>
+          <div class="nav-panel">
+            <div class="nav-panel-col">
+              <strong>Одяг</strong>
+              <a href="#">Джинси</a>
+              <a href="#">Платья</a>
+              <a href="#">Свитери</a>
+              <a href="#">Футболки</a>
+            </div>
+            <div class="nav-panel-col">
+              <strong>Взуття</strong>
+              <a href="#">Кросівки</a>
+              <a href="#">Черевики</a>
+              <a href="#">Туфлі</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#kids" class="nav-trigger">Дітям</a>
+          <div class="nav-panel">
+            <div class="nav-panel-col">
+              <a href="#">Дитячий одяг</a>
+              <a href="#">Дитяче взуття</a>
+              <a href="#">Спорт</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-search" aria-label="Пошук">🔍 Пошук</button>
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">🛒 <span class="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Панель кошика -->
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items">
+        <!-- Товари додаються через JS -->
+        <p class="cart-empty" id="cart-empty">Кошик порожній</p>
+      </div>
+      <div class="cart-total" id="cart-total" style="display: none;">
+        <strong>Разом:</strong>
+        <span class="cart-total-sum" id="cart-total-sum">0 грн</span>
+      </div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label>
+          <span>Ім'я *</span>
+          <input type="text" name="name" required placeholder="Ваше ім'я">
+        </label>
+        <label>
+          <span>Телефон *</span>
+          <input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX">
+        </label>
+        <label>
+          <span>Email *</span>
+          <input type="email" name="email" required placeholder="email@example.com">
+        </label>
+        <label>
+          <span>Адреса доставки *</span>
+          <input type="text" name="address" required placeholder="Місто, вулиця, будинок, квартира">
+        </label>
+        <label>
+          <span>Коментар</span>
+          <textarea name="comment" rows="2" placeholder="Примітки до замовлення"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <!-- Повноекранне відео брендів -->
+    <section class="hero-video-full" id="hero-video">
+      <div class="hero-video-bg">
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920">
+          <source src="https://cdn.coverr.co/videos/coverr-woman-shopping-in-a-clothing-store-43889/53931/preview.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-bg-fallback"></div>
+        <div class="hero-video-bg-slides">
+          <div class="hero-video-bg-slide active" data-brand="apple" style="background-image: url('https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="samsung" style="background-image: url('https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="nike" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="adidas" style="background-image: url('https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="sony" style="background-image: url('https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="lg" style="background-image: url('https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="asus" style="background-image: url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="xiaomi" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="puma" style="background-image: url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="reebok" style="background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="huawei" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1920')"></div>
+          <div class="hero-video-bg-slide" data-brand="lenovo" style="background-image: url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1920')"></div>
+        </div>
+        <div class="hero-video-overlay"></div>
+      </div>
+      <div class="hero-video-brands">
+        <div class="hero-video-brand active" data-brand="apple">Apple</div>
+        <div class="hero-video-brand" data-brand="samsung">Samsung</div>
+        <div class="hero-video-brand" data-brand="nike">Nike</div>
+        <div class="hero-video-brand" data-brand="adidas">adidas</div>
+        <div class="hero-video-brand" data-brand="sony">Sony</div>
+        <div class="hero-video-brand" data-brand="lg">LG</div>
+        <div class="hero-video-brand" data-brand="asus">ASUS</div>
+        <div class="hero-video-brand" data-brand="xiaomi">Xiaomi</div>
+        <div class="hero-video-brand" data-brand="puma">PUMA</div>
+        <div class="hero-video-brand" data-brand="reebok">Reebok</div>
+        <div class="hero-video-brand" data-brand="huawei">HUAWEI</div>
+        <div class="hero-video-brand" data-brand="lenovo">Lenovo</div>
+      </div>
+      <div class="hero-video-cta">
+        <a href="#brands" class="btn btn-primary btn-hero-video">Переглянути всі бренди</a>
+      </div>
+      <button type="button" class="hero-video-skip" aria-label="Пропустити">Пропустити ↓</button>
+    </section>
+
+    <!-- Банер / Hero -->
+    <section class="hero-banner">
+      <div class="hero-banner-inner">
+        <h1>Світові бренди на одному сайті</h1>
+        <p>Стиль від найкращих брендів — Nike, adidas, Apple, Samsung, Levi's, Sony та інші</p>
+        <a href="#brands" class="btn btn-primary">Переглянути бренди</a>
+      </div>
+    </section>
+
+    <!-- Швидкі посилання -->
+    <section class="quick-links">
+      <div class="quick-links-inner">
+        <a href="#sale">Акції</a>
+        <a href="#">Бонусна програма</a>
+        <a href="#">Топ образи</a>
+        <a href="#">Outlet</a>
+      </div>
+    </section>
+
+    <!-- Чоловікам -->
+    <section id="men" class="section category-section">
+      <h2 class="section-title">Чоловікам</h2>
+      <p class="section-subtitle">Одяг, взуття та аксесуари для чоловіків</p>
+      <div class="category-links-row">
+        <a href="#men" class="category-link-card">Джинси</a>
+        <a href="#men" class="category-link-card">Брюки</a>
+        <a href="#men" class="category-link-card">Свитери та худі</a>
+        <a href="#men" class="category-link-card">Футболки та рубашки</a>
+        <a href="#men" class="category-link-card">Кросівки та кеди</a>
+        <a href="#men" class="category-link-card">Куртки та верхній одяг</a>
+      </div>
+      <div class="products-grid category-products">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1200" alt="Джинси"></div>
+          <p class="product-brand">Levi's</p>
+          <h3>Джинси 502 Taper</h3>
+          <p class="product-price"><strong>2 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200" alt="Кросівки"></div>
+          <p class="product-brand">Nike</p>
+          <h3>Nike Air Max 270</h3>
+          <p class="product-price"><strong>5 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">-15%</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200" alt="Футболка"></div>
+          <p class="product-brand">adidas</p>
+          <h3>Футболка Essentials</h3>
+          <p class="product-price"><s>899 грн</s> <strong>764 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=1200" alt="Куртка"></div>
+          <p class="product-brand">Nike</p>
+          <h3>Куртка Windrunner</h3>
+          <p class="product-price"><strong>3 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" alt="Рюкзак"></div>
+          <p class="product-brand">adidas</p>
+          <h3>Рюкзак Classic</h3>
+          <p class="product-price"><strong>1 399 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200" alt="Годинник"></div>
+          <p class="product-brand">Samsung</p>
+          <h3>Galaxy Watch 6</h3>
+          <p class="product-price"><strong>8 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Жінкам -->
+    <section id="women" class="section category-section">
+      <h2 class="section-title">Жінкам</h2>
+      <p class="section-subtitle">Одяг, взуття та аксесуари для жінок</p>
+      <div class="category-links-row">
+        <a href="#women" class="category-link-card">Джинси</a>
+        <a href="#women" class="category-link-card">Плаття та спідниці</a>
+        <a href="#women" class="category-link-card">Свитери та кардигани</a>
+        <a href="#women" class="category-link-card">Футболки та блузи</a>
+        <a href="#women" class="category-link-card">Кросівки та туфлі</a>
+        <a href="#women" class="category-link-card">Куртки та пальто</a>
+      </div>
+      <div class="products-grid category-products">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1200" alt="Плаття"></div>
+          <p class="product-brand">Guess</p>
+          <h3>Плаття літнє</h3>
+          <p class="product-price"><strong>2 799 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1200" alt="Кросівки"></div>
+          <p class="product-brand">Nike</p>
+          <h3>Кросівки Air Force 1</h3>
+          <p class="product-price"><strong>4 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">Новинка</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" alt="Сумка"></div>
+          <p class="product-brand">adidas</p>
+          <h3>Сумка шопер</h3>
+          <p class="product-price"><strong>899 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200" alt="Блуза"></div>
+          <p class="product-brand">Zara</p>
+          <h3>Блуза шовкова</h3>
+          <p class="product-price"><strong>1 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=1200" alt="Пальто"></div>
+          <p class="product-brand">Mango</p>
+          <h3>Пальто демисезонне</h3>
+          <p class="product-price"><strong>4 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1549298916-f52d724204b4?w=1200" alt="Кеди"></div>
+          <p class="product-brand">PUMA</p>
+          <h3>Кеди RS-X</h3>
+          <p class="product-price"><strong>2 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Дітям -->
+    <section id="kids" class="section category-section">
+      <h2 class="section-title">Дітям</h2>
+      <p class="section-subtitle">Дитячий одяг, взуття та спорт</p>
+      <div class="category-links-row">
+        <a href="#kids" class="category-link-card">Дитячий одяг</a>
+        <a href="#kids" class="category-link-card">Дитяче взуття</a>
+        <a href="#kids" class="category-link-card">Спорт для дітей</a>
+        <a href="#kids" class="category-link-card">Шкільні рюкзаки</a>
+      </div>
+      <div class="products-grid category-products">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1519237192454-324fe397c8b1?w=1200" alt="Дитячий светр"></div>
+          <p class="product-brand">Nike</p>
+          <h3>Светр дитячий Nike</h3>
+          <p class="product-price"><strong>1 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=1200" alt="Дитячі кросівки"></div>
+          <p class="product-brand">adidas</p>
+          <h3>Кросівки дитячі adidas</h3>
+          <p class="product-price"><strong>2 199 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">-10%</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1200" alt="Дитяча футболка"></div>
+          <p class="product-brand">Champion</p>
+          <h3>Футболка дитяча</h3>
+          <p class="product-price"><s>599 грн</s> <strong>539 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" alt="Шкільний рюкзак"></div>
+          <p class="product-brand">adidas</p>
+          <h3>Рюкзак шкільний</h3>
+          <p class="product-price"><strong>1 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=1200" alt="Дитячі шорти"></div>
+          <p class="product-brand">Reebok</p>
+          <h3>Шорти для бігу дитячі</h3>
+          <p class="product-price"><strong>699 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=1200" alt="Кросівки дитячі"></div>
+          <p class="product-brand">Nike</p>
+          <h3>Кросівки дитячі Air Max</h3>
+          <p class="product-price"><strong>3 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Бренди -->
+    <section id="brands" class="section brands-section">
+      <h2 class="section-title">Наші бренди</h2>
+      <p class="section-subtitle">Понад 50 світових брендів у каталозі</p>
+      <div class="brands-strip">
+        <a href="brand-apple.html" class="brand-chip">Apple</a>
+        <a href="brand-samsung.html" class="brand-chip">Samsung</a>
+        <a href="brand-nike.html" class="brand-chip">Nike</a>
+        <a href="brand-adidas.html" class="brand-chip">adidas</a>
+        <a href="brand-sony.html" class="brand-chip">Sony</a>
+        <a href="brand-lg.html" class="brand-chip">LG</a>
+        <a href="brand-asus.html" class="brand-chip">ASUS</a>
+        <a href="brand-xiaomi.html" class="brand-chip">Xiaomi</a>
+        <a href="brand-puma.html" class="brand-chip">PUMA</a>
+        <a href="brand-reebok.html" class="brand-chip">Reebok</a>
+        <a href="brand-huawei.html" class="brand-chip">HUAWEI</a>
+        <a href="brand-lenovo.html" class="brand-chip">Lenovo</a>
+      </div>
+      <div class="brands-grid">
+        <a href="brand-apple.html" class="brand-card" data-brand="apple">
+          <span class="brand-logo">Apple</span>
+          <span class="brand-desc">Техніка та гаджети</span>
+        </a>
+        <a href="brand-samsung.html" class="brand-card" data-brand="samsung">
+          <span class="brand-logo">Samsung</span>
+          <span class="brand-desc">Смартфони та TV</span>
+        </a>
+        <a href="brand-nike.html" class="brand-card" data-brand="nike">
+          <span class="brand-logo">Nike</span>
+          <span class="brand-desc">Взуття та спорт</span>
+        </a>
+        <a href="brand-adidas.html" class="brand-card" data-brand="adidas">
+          <span class="brand-logo">adidas</span>
+          <span class="brand-desc">Спортивний одяг</span>
+        </a>
+        <a href="brand-sony.html" class="brand-card" data-brand="sony">
+          <span class="brand-logo">Sony</span>
+          <span class="brand-desc">Аудіо та відео</span>
+        </a>
+        <a href="brand-lg.html" class="brand-card" data-brand="lg">
+          <span class="brand-logo">LG</span>
+          <span class="brand-desc">Побутова техніка</span>
+        </a>
+        <a href="brand-asus.html" class="brand-card" data-brand="asus">
+          <span class="brand-logo">ASUS</span>
+          <span class="brand-desc">Ноутбуки та ПК</span>
+        </a>
+        <a href="brand-xiaomi.html" class="brand-card" data-brand="xiaomi">
+          <span class="brand-logo">Xiaomi</span>
+          <span class="brand-desc">Смартфони та гаджети</span>
+        </a>
+        <a href="brand-puma.html" class="brand-card" data-brand="puma">
+          <span class="brand-logo">PUMA</span>
+          <span class="brand-desc">Спорт та стиль</span>
+        </a>
+        <a href="brand-reebok.html" class="brand-card" data-brand="reebok">
+          <span class="brand-logo">Reebok</span>
+          <span class="brand-desc">Фітнес та біг</span>
+        </a>
+        <a href="brand-huawei.html" class="brand-card" data-brand="huawei">
+          <span class="brand-logo">HUAWEI</span>
+          <span class="brand-desc">Телефони та планшети</span>
+        </a>
+        <a href="brand-lenovo.html" class="brand-card" data-brand="lenovo">
+          <span class="brand-logo">Lenovo</span>
+          <span class="brand-desc">Ноутбуки та монітори</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Популярні категорії -->
+    <section class="section categories-ultra">
+      <h2 class="section-title">Популярні категорії</h2>
+      <div class="categories-ultra-grid">
+        <a href="#" class="category-ultra-card">
+          <div class="category-ultra-img" style="background-image: url(https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800);"></div>
+          <div class="category-ultra-text">
+            <span class="category-ultra-label">Жінкам</span>
+            <strong>Верхній одяг для жінок</strong>
+            <span class="category-ultra-cta">В каталог</span>
+          </div>
+        </a>
+        <a href="#" class="category-ultra-card">
+          <div class="category-ultra-img" style="background-image: url(https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800);"></div>
+          <div class="category-ultra-text">
+            <span class="category-ultra-label">Унісекс</span>
+            <strong>Джинси</strong>
+            <span class="category-ultra-cta">В каталог</span>
+          </div>
+        </a>
+        <a href="#" class="category-ultra-card">
+          <div class="category-ultra-img" style="background-image: url(https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800);"></div>
+          <div class="category-ultra-text">
+            <span class="category-ultra-label">Чоловікам</span>
+            <strong>Взуття</strong>
+            <span class="category-ultra-cta">В каталог</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Подарункові підбірки -->
+    <section class="section gifts-section">
+      <h2 class="section-title">Підбірки подарунків</h2>
+      <div class="gifts-row">
+        <a href="#" class="gift-card">
+          <span class="gift-label">Для неї</span>
+          <span class="gift-cta">Обрати</span>
+        </a>
+        <a href="#" class="gift-card">
+          <span class="gift-label">Для нього</span>
+          <span class="gift-cta">Обрати</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Популярні товари -->
+    <section id="sale" class="section products-section">
+      <h2 class="section-title">Популярні товари</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-badge">-20%</div>
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200" alt="iPhone 15 Pro">
+          </div>
+          <p class="product-brand">Apple</p>
+          <h3>iPhone 15 Pro</h3>
+          <p class="product-price"><s>45 999 грн</s> <strong>36 799 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200" alt="Nike Air Max 270">
+          </div>
+          <p class="product-brand">Nike</p>
+          <h3>Nike Air Max 270</h3>
+          <p class="product-price"><strong>5 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge sale">Топ</div>
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200" alt="Sony WH-1000XM5">
+          </div>
+          <p class="product-brand">Sony</p>
+          <h3>Sony WH-1000XM5</h3>
+          <p class="product-price"><strong>12 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200" alt="Samsung Galaxy Watch 6">
+          </div>
+          <p class="product-brand">Samsung</p>
+          <h3>Galaxy Watch 6</h3>
+          <p class="product-price"><strong>8 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200" alt="Футболка">
+          </div>
+          <p class="product-brand">adidas</p>
+          <h3>Футболка adidas Trefoil</h3>
+          <p class="product-price"><strong>899 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" alt="Рюкзак">
+          </div>
+          <p class="product-brand">Nike</p>
+          <h3>Рюкзак Nike Heritage</h3>
+          <p class="product-price"><strong>1 599 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Розсилка -->
+    <section class="section cta-section cta-section-wide">
+      <div class="cta-content">
+        <h2>Отримуй знижки першим</h2>
+        <p>Підпишись на розсилку — даруємо -15% на перше замовлення</p>
+        <form class="subscribe-form">
+          <input type="email" placeholder="Ваш email" required>
+          <button type="submit" class="btn btn-primary">Підписатись</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер як на Ultra-Shop -->
+  <footer id="contacts" class="footer-ultra">
+    <div class="footer-ultra-top">
+      <div class="footer-ultra-inner">
+        <div class="footer-col">
+          <strong>Покупець</strong>
+          <a href="#">Коллаборації</a>
+          <a href="#">Питання та відповіді</a>
+          <a href="#">Подарункові сертифікати</a>
+          <a href="#">Гарантія</a>
+        </div>
+        <div class="footer-col">
+          <strong>Доставка та оплата</strong>
+          <a href="#">Повернення</a>
+          <a href="#">Бонусна програма</a>
+          <a href="#">Контакти</a>
+        </div>
+        <div class="footer-col">
+          <strong>Ми в магазинах</strong>
+          <a href="#">Київ</a>
+          <a href="#">Всі магазини</a>
+        </div>
+        <div class="footer-col footer-contact">
+          <strong>Контакти</strong>
+          <a href="tel:+380443647676">044 364 76 76</a>
+          <a href="mailto:info@megashop.ua">info@megashop.ua</a>
+        </div>
+        <div class="footer-col">
+          <strong>О нас</strong>
+          <a href="#">Користувацька угода</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-ultra-app">
+      <div class="footer-ultra-inner">
+        <div class="footer-app-text">
+          <strong>MegaShop</strong>
+          <p>Додаток для зручных покупок</p>
+        </div>
+        <a href="#" class="btn-app">iOS</a>
+        <a href="#" class="btn-app">Android</a>
+      </div>
+    </div>
+    <div class="footer-ultra-bottom">
+      <div class="footer-ultra-inner">
+        <p>© 2026 MegaShop. Усі права захищені.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

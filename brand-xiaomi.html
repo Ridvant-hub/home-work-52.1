@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiaomi — MegaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html#brands">Бренди</a>
+        <a href="index.html#categories">Категорії</a>
+        <a href="index.html#sale">Акції</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items"><p class="cart-empty" id="cart-empty">Кошик порожній</p></div>
+      <div class="cart-total" id="cart-total" style="display: none;"><strong>Разом:</strong> <span class="cart-total-sum" id="cart-total-sum">0 грн</span></div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label><span>Ім'я *</span><input type="text" name="name" required placeholder="Ваше ім'я"></label>
+        <label><span>Телефон *</span><input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX"></label>
+        <label><span>Email *</span><input type="email" name="email" required placeholder="email@example.com"></label>
+        <label><span>Адреса доставки *</span><input type="text" name="address" required placeholder="Місто, вулиця, будинок"></label>
+        <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Примітки"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="min-height: 60vh;">
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <h1>Xiaomi Store</h1>
+        <p>Смартфони, розумні гаджети та техніка для дому від Xiaomi.</p>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <h2 class="section-title">Топ товари Xiaomi</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=1200" alt="Смартфон"></div>
+          <h3>Xiaomi 14 Pro</h3>
+          <p class="product-price"><strong>28 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200" alt="Годинник"></div>
+          <h3>Xiaomi Watch S3</h3>
+          <p class="product-price"><strong>5 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200" alt="Пилосос"></div>
+          <h3>Робот-пилосос Xiaomi Mi Robot</h3>
+          <p class="product-price"><strong>12 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1598338168274-4b2c36f6c5b5?w=1200" alt="Навушники"></div>
+          <h3>Навушники Xiaomi Buds 4</h3>
+          <p class="product-price"><strong>3 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">Хіт</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1603184017968-953f59cd2e37?w=1200" alt="Xiaomi 14"></div>
+          <h3>Xiaomi 14</h3>
+          <p class="product-price"><strong>24 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200" alt="Зарядка"></div>
+          <h3>Зарядка Xiaomi 67W</h3>
+          <p class="product-price"><strong>1 199 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1513506003911-ef31154f0b3f?w=1200" alt="Лампа"></div>
+          <h3>Лампа Xiaomi Bedside Lamp 2</h3>
+          <p class="product-price"><strong>1 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1524594156151-2c17f3bc7a2a?w=1200" alt="Band"></div>
+          <h3>Xiaomi Band 8 Pro</h3>
+          <p class="product-price"><strong>2 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=1200" alt="Power Bank"></div>
+          <h3>Power Bank Xiaomi 20000 mAh</h3>
+          <p class="product-price"><strong>1 299 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1200" alt="TV Stick"></div>
+          <h3>ТВ-приставка Xiaomi TV Stick</h3>
+          <p class="product-price"><strong>2 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1200" alt="Скутер"></div>
+          <h3>Електроскутер Xiaomi Pro 2</h3>
+          <p class="product-price"><strong>19 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MegaShop</strong>
+        <p>Усе від Xiaomi — від смартфонів до розумного дому.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MegaShop — Xiaomi.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

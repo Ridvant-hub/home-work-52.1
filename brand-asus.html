@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASUS — MegaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ultra">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mega<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html#brands">Бренди</a>
+        <a href="index.html#categories">Категорії</a>
+        <a href="index.html#sale">Акції</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-cart js-open-cart" aria-label="Кошик">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay js-cart-overlay" aria-hidden="true"></div>
+  <div class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h2>Кошик</h2>
+      <button type="button" class="cart-panel-close js-close-cart" aria-label="Закрити">×</button>
+    </div>
+    <div class="cart-panel-body">
+      <div class="cart-items" id="cart-items"><p class="cart-empty" id="cart-empty">Кошик порожній</p></div>
+      <div class="cart-total" id="cart-total" style="display: none;"><strong>Разом:</strong> <span class="cart-total-sum" id="cart-total-sum">0 грн</span></div>
+      <form class="cart-checkout-form" id="cart-checkout-form" style="display: none;">
+        <h3>Оформлення замовлення</h3>
+        <label><span>Ім'я *</span><input type="text" name="name" required placeholder="Ваше ім'я"></label>
+        <label><span>Телефон *</span><input type="tel" name="phone" required placeholder="+38 0XX XXX XX XX"></label>
+        <label><span>Email *</span><input type="email" name="email" required placeholder="email@example.com"></label>
+        <label><span>Адреса доставки *</span><input type="text" name="address" required placeholder="Місто, вулиця, будинок"></label>
+        <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Примітки"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-checkout">Оформити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="min-height: 60vh;">
+      <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <h1>ASUS Store</h1>
+        <p>Ноутбуки, ігрові ПК та аксесуари ASUS для геймінгу та роботи.</p>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <h2 class="section-title">Топ товари ASUS</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1517336716471-53b0f7304b4a?w=1200" alt="Ноутбук"></div>
+          <h3>ASUS ROG Strix G15</h3>
+          <p class="product-price"><strong>42 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1586218471591-70f2fefec62c?w=1200" alt="Ноутбук"></div>
+          <h3>ASUS ZenBook 14 OLED</h3>
+          <p class="product-price"><strong>34 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=1200" alt="Монітор"></div>
+          <h3>Монітор ASUS TUF Gaming 27&quot;</h3>
+          <p class="product-price"><strong>12 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1511467687858-23e96a30673e?w=1200" alt="Клавіатура"></div>
+          <h3>Клавіатура ASUS ROG Strix</h3>
+          <p class="product-price"><strong>3 199 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-badge">-12%</div>
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1200" alt="Ноутбук"></div>
+          <h3>ASUS TUF Gaming A15</h3>
+          <p class="product-price"><s>34 999 грн</s> <strong>30 799 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1527864554111-19e3c1143c4a?w=1200" alt="Миша"></div>
+          <h3>Миша ASUS ROG Gladius III</h3>
+          <p class="product-price"><strong>2 499 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=1200" alt="Відеокарта"></div>
+          <h3>Відеокарта ASUS ROG Strix RTX 4070</h3>
+          <p class="product-price"><strong>28 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1525540832625-781a2a6e628a?w=1200" alt="Vivobook"></div>
+          <h3>ASUS Vivobook 15</h3>
+          <p class="product-price"><strong>18 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200" alt="Навушники"></div>
+          <h3>Навушники ASUS ROG Delta</h3>
+          <p class="product-price"><strong>4 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1200" alt="Материнська плата"></div>
+          <h3>Материнська плата ASUS ROG</h3>
+          <p class="product-price"><strong>12 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=1200" alt="ROG Phone"></div>
+          <h3>ASUS ROG Phone 8</h3>
+          <p class="product-price"><strong>39 999 грн</strong></p>
+          <button class="btn btn-small">В кошик</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MegaShop</strong>
+        <p>Техніка ASUS для геймерів та професіоналів.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MegaShop — ASUS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
